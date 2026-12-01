@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101b3b">
+<title>2027 Digital Litha · Avurudu Nakath & Govilitha</title>
+<style>
+:root{--navy:#101b3b;--navy2:#192951;--blue:#4267d5;--gold:#e8c879;--ink:#17213b;--muted:#78829b;--paper:#f4f6fb;--white:#fff;--line:#e7eaf2;--soft:#edf1ff;--green:#16866a;--shadow:0 12px 32px rgba(23,39,82,.09)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Sinhala","Iskoola Pota",sans-serif}button{font:inherit;cursor:pointer}.app{max-width:1100px;margin:auto;min-height:100vh;padding-bottom:86px}
+header{background:linear-gradient(135deg,#101b3b,#263f80);color:white;padding:24px 20px 28px;border-radius:0 0 28px 28px;position:relative;overflow:hidden}
+header:after{content:"✦";position:absolute;font-size:170px;color:#ffffff0c;right:20px;top:-35px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative;z-index:1}.brand{font-size:12px;letter-spacing:2px;color:var(--gold);font-weight:800}.year{border:1px solid #ffffff30;padding:6px 11px;border-radius:20px;font-size:12px}
+h1{font-size:clamp(27px,5vw,42px);margin:20px 0 4px;line-height:1.25;position:relative;z-index:1}header p{margin:0;color:#d5def7;font-size:14px;position:relative;z-index:1}
+.today-card{margin:-14px 16px 18px;position:relative;background:white;border-radius:18px;padding:16px 18px;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;gap:12px}.today-card small{color:var(--muted)}.today-date{font-size:21px;font-weight:800;color:var(--navy)}.today-meta{font-size:12px;color:var(--muted);margin-top:3px}.today-icon{width:48px;height:48px;border-radius:16px;background:#fff6df;display:grid;place-items:center;font-size:25px}
+main{padding:0 16px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 12px}.section-head h2{font-size:18px;margin:0}.sub{color:var(--muted);font-size:12px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.quick button{border:1px solid var(--line);background:white;border-radius:15px;padding:13px 5px;color:var(--ink);box-shadow:0 3px 12px #1b2d5808}.quick .ico{font-size:22px;display:block;margin-bottom:6px}.quick span:last-child{font-size:11px;font-weight:700}
+.panel{background:white;border:1px solid var(--line);border-radius:19px;padding:15px;box-shadow:0 5px 18px #1b2d5807}
+.monthbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.monthbar strong{font-size:17px}.monthbar button,.smallbtn{border:1px solid var(--line);background:#f8f9fd;border-radius:10px;padding:7px 11px;color:var(--navy)}
+.months{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:13px}.months button{border:1px solid var(--line);background:#fafbfe;border-radius:9px;padding:7px 2px;font-size:11px;color:#52607c}.months button.active{background:var(--navy);color:white;border-color:var(--navy)}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.dow{text-align:center;color:var(--muted);font-size:11px;padding:5px 0}.day{min-height:46px;border:1px solid #edf0f6;background:#fff;border-radius:10px;padding:6px 2px;text-align:center;color:var(--ink);font-size:13px;position:relative}.day.muted{opacity:.25}.day.today{border:2px solid var(--blue);background:#f1f4ff}.day.selected{background:var(--navy);color:white;border-color:var(--navy)}.day .dot{width:5px;height:5px;border-radius:50%;background:var(--gold);position:absolute;bottom:5px;left:calc(50% - 2px)}
+.day.has-event{background:#fff9e9;border-color:#f0dfb4}.day.has-poya{background:#f0f3ff;border-color:#cbd5ff}
+.event-list{display:grid;gap:9px}.event-item{display:flex;gap:12px;align-items:flex-start;padding:11px;border:1px solid var(--line);border-radius:13px;background:#fff}.event-date{min-width:55px;text-align:center;background:#f0f3ff;color:#304c9e;border-radius:10px;padding:7px 4px;font-size:12px;font-weight:800}.event-item b{font-size:13px}.event-item small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.selected-info{margin-top:12px;background:#f7f8fc;border-radius:12px;padding:12px;font-size:13px}.selected-info b{display:block;margin-bottom:4px}.notice{font-size:11px;color:#7c6840;background:#fff8e8;border:1px solid #f3e5bf;padding:10px 12px;border-radius:12px;line-height:1.6}
+.feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.feature{border:1px solid var(--line);background:white;border-radius:16px;padding:14px;text-align:left;color:var(--ink)}.feature b{display:block;margin:6px 0 3px;font-size:14px}.feature small{color:var(--muted);font-size:11px}.feature .big{font-size:23px}
+.view{display:none}.view.active{display:block}.back{border:0;background:none;color:var(--blue);padding:8px 0;font-weight:700}.zodiac-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.zodiac{border:1px solid var(--line);background:white;border-radius:14px;padding:12px 5px;text-align:center;color:var(--ink)}.zodiac .sym{font-size:25px}.zodiac b{display:block;font-size:12px;margin-top:4px}.zodiac small{color:var(--muted);font-size:10px}
+.content-card{background:white;border:1px solid var(--line);border-radius:17px;padding:16px;margin:10px 0;line-height:1.8;font-size:14px}.content-card h3{margin:0 0 8px;font-size:16px}.content-card p{margin:5px 0;color:#53607a}.tag{display:inline-block;background:var(--soft);color:#3855aa;border-radius:20px;padding:4px 9px;font-size:11px;font-weight:700;margin:3px 3px 3px 0}
+.search{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;margin:10px 0}.formrow{display:flex;gap:8px;flex-wrap:wrap}.formrow select,.formrow input{padding:10px;border:1px solid var(--line);border-radius:10px;background:white;font:inherit;flex:1;min-width:130px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom))}.navinner{width:min(1100px,100%);display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.navbtn{border:0;background:transparent;color:#8992a7;font-size:10px;padding:5px 2px;border-radius:10px}.navbtn span{display:block;font-size:19px;margin-bottom:2px}.navbtn.active{color:var(--blue);background:#eff2ff;font-weight:800}
+footer{text-align:center;color:#9aa2b4;font-size:10px;padding:25px 10px}
+@media(min-width:700px){header{padding:30px 34px 38px}.today-card{margin-left:28px;margin-right:28px}main{padding:0 28px}.months{grid-template-columns:repeat(12,1fr)}.quick{gap:14px}.day{min-height:62px;font-size:15px}.feature-grid{grid-template-columns:repeat(4,1fr)}.zodiac-grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="topline"><div class="brand">✦ DIGITAL ALMANAC</div><div class="year">ශ්‍රී ලංකාව · 2027</div></div>
+ <h1>2027 ඩිජිටල් ලිත</h1>
+ <p>ඔබේ දවසට නැකත්, දින දර්ශනය සහ ජ්‍යොතිෂ තොරතුරු එකම තැනකින්</p>
+</header>
+<div class="today-card"><div><small>අද දිනය</small><div class="today-date" id="todayDate">2026 දෙසැම්බර් 01</div><div class="today-meta" id="todayMeta">2027 වර්ෂය සඳහා සූදානම් වෙමු</div></div><div class="today-icon">☀️</div></div>
+<main>
+<section class="view active" id="home">
+ <div class="section-head"><h2>ඉක්මන් පිවිසුම</h2><span class="sub">Explore 2027</span></div>
+ <div class="quick">
+  <button onclick="showView('calendar')"><span class="ico">🗓️</span><span>දින දර්ශනය</span></button>
+  <button onclick="showView('nakath')"><span class="ico">🌟</span><span>නැකත්</span></button>
+  <button onclick="showView('aurudu')"><span class="ico">🌸</span><span>අවුරුදු චාරිත්‍ර</span></button>
+  <button onclick="showView('govilitha')"><span class="ico">🌾</span><span>ගොවි ලිත</span></button>
+ </div>
+ <div class="section-head"><h2>2027 ලිතේ විශේෂාංග</h2></div>
+ <div class="feature-grid">
+  <button class="feature" onclick="showView('calendar')"><span class="big">📅</span><b>මාස 12ක දින දර්ශනය</b><small>දිනය තෝරා විස්තර බලන්න</small></button>
+  <button class="feature" onclick="showView('nakath')"><span class="big">✨</span><b>සුබ නැකත්</b><small>තහවුරු කළ නැකත් තොරතුරු</small></button>
+  <button class="feature" onclick="showView('zodiac')"><span class="big">♈</span><b>ලග්න 12</b><small>වාර්ෂික පලාපල</small></button>
+  <button class="feature" onclick="showView('special')"><span class="big">🌕</span><b>පෝය සහ නිවාඩු</b><small>ශ්‍රී ලංකාවේ විශේෂ දින</small></button>
+  <button class="feature" onclick="showView('aurudu')"><span class="big">🌸</span><b>අවුරුදු චාරිත්‍ර</b><small>2027 නැකත් අනුව සියලු ප්‍රධාන චාරිත්‍ර</small></button>
+  <button class="feature" onclick="showView('govilitha')"><span class="big">🌾</span><b>ගොවි ලිත</b><small>මහ හා යල කන්න, බෝග වගා මඟපෙන්වීම</small></button>
+ </div>
+ <div class="section-head"><h2>වැදගත් සටහන</h2></div>
+ <div class="notice">2027 අලුත් අවුරුදු නැකත් නිල නැකත් සීට්ටුවෙන් ඇතුළත් කර ඇත. ගොවි ලිතේ වගා උපදෙස් කලාපය, ජලය සහ කාලගුණය අනුව වෙනස් විය හැකි බැවින් කෘෂිකර්ම දෙපාර්තමේන්තුවේ නවතම උපදෙස්ද පරීක්ෂා කරන්න.</div>
+</section>
+
+<section class="view" id="calendar">
+ <div class="section-head"><h2>2027 දින දර්ශනය</h2><span class="sub">මාසික දසුන</span></div>
+ <div class="panel">
+  <div class="monthbar"><button onclick="changeMonth(-1)">‹</button><strong id="monthTitle">ජනවාරි 2027</strong><button onclick="changeMonth(1)">›</button></div>
+  <div class="months" id="monthButtons"></div>
+  <div class="calendar" id="calendarGrid"></div>
+  <div class="selected-info" id="dayInfo"><b>දිනයක් තෝරන්න</b>දිනයේ විස්තර මෙහි පෙන්වනු ඇත.</div>
+ </div>
+ <div class="notice" style="margin-top:12px">2027 නිල පෝය/රජයේ/බැංකු නිවාඩු දින සලකුණු මෙහි ඇතුළත් කර ඇත.</div>
+</section>
+
+<section class="view" id="nakath">
+ <div class="section-head"><h2>2027 සිංහල අලුත් අවුරුදු නැකත්</h2><span class="sub">ශ්‍රී ලංකා සම්මත වේලාව</span></div>
+ <div class="content-card"><h3>🌸 අලුත් අවුරුදු උදාව</h3><p><b>2027 අප්‍රේල් 14 බදාදා · පස්වරු 3.29</b></p><p>සිංහල හා දෙමළ අලුත් අවුරුද්ද උදාවන නිල වේලාවයි.</p></div>
+ <div class="content-card"><h3>🕊️ පුණ්‍ය කාලය</h3><p><b>අප්‍රේල් 14 · පෙරවරු 9.05 සිට රාත්‍රී 9.53 දක්වා</b></p><p>පුණ්‍ය කාලය තුළ සාම්ප්‍රදායිකව ආගමික වතාවත්වල නිරත වීම සඳහා කාලය වෙන් කර ඇත. පුණ්‍ය කාලය ආරම්භයට පෙර ආහාර පාන ගැනීම සිදු කරයි.</p></div>
+ <div class="content-card"><h3>🔥 ලිප ගිනි මෙළවීම හා ආහාර පිසීම</h3><p><b>අප්‍රේල් 14 · සවස 6.18</b></p><p>කොළ පැහැති වස්ත්‍රයෙන් සැරසී උතුරු දිශාව බලා ලිප ගිනි මෙළවා මුං මිශ්‍ර කිරිබත් සහ කැවිලි පිළියෙල කිරීම.</p></div>
+ <div class="content-card"><h3>🍚 වැඩ ඇල්ලීම, ගනුදෙනු කිරීම හා ආහාර අනුභවය</h3><p><b>අප්‍රේල් 14 · රාත්‍රී 8.18</b></p><p>කොළ පැහැති වස්ත්‍රයෙන් සැරසී උතුරු දිශාව බලා වැඩ ආරම්භ කිරීම, ගනුදෙනු කිරීම සහ අලුත් අවුරුද්දේ පළමු ආහාරය අනුභව කිරීම.</p></div>
+ <div class="content-card"><h3>🌿 හිසතෙල් ගෑම</h3><p><b>අප්‍රේල් 17 සෙනසුරාදා · පෙරවරු 7.04</b></p><p>නිල් පැහැති වස්ත්‍රයෙන් සැරසී උතුරු දිශාව බලා හිසට නුග පත්‍රද පාදවලට කරඳ පත්‍රද තබා නානු සහ නුග පත්‍ර යුෂ මිශ්‍ර තෙල් ගා ස්නානය කිරීම.</p></div>
+ <div class="content-card"><h3>🚶 රැකී රක්ෂා සඳහා පිටත්ව යෑම</h3><p><b>අප්‍රේල් 21 බදාදා · පෙරවරු 6.15</b></p><p>කොළ පැහැති වස්ත්‍රයෙන් සැරසී මුං මිශ්‍ර කිරිබත් අනුභව කර දකුණු දිශාව බලා රැකීරක්ෂා සඳහා පිටත්ව යෑම.</p></div>
+ <div class="content-card"><h3>🌱 පැළ සිටුවීම</h3><p><b>අප්‍රේල් 22 බ්‍රහස්පතින්දා · පෙරවරු 11.38</b></p><p>කහ හෝ රන්වන් පැහැති වස්ත්‍රයෙන් සැරසී උතුරු දිශාව බලා පැළයක් සිටුවීම.</p></div>
+ <div class="content-card"><h3>🌙 නව සඳ බැලීම</h3><p><b>චන්ද්‍ර වර්ෂය: අප්‍රේල් 9 සිකුරාදා</b></p><p><b>සූර්ය වර්ෂය: මැයි 7 සිකුරාදා</b></p><p>අදාළ වර්ෂ ආරම්භයන් සඳහා නව සඳ බැලීමේ දින ලෙස නැකත් සීට්ටුවේ සඳහන් වේ.</p></div>
+ <div class="content-card"><h3>🛁 පරණ අවුරුද්ද සඳහා ස්නානය</h3><p><b>අප්‍රේල් 12 සඳුදා</b></p><p>ඖෂධීය මිශ්‍රණයක් භාවිතයෙන් ස්නානය කර පසුව දේවතා අනුස්මරණය කිරීමේ චාරිත්‍රය.</p></div>
+ <div class="notice">ඉහත දිනයන් සහ වේලාවන් 2027 සඳහා සංස්කෘතික කටයුතු දෙපාර්තමේන්තුවේ ජාතික නැකත් කමිටුව සකස් කළ නිල නැකත් සීට්ටුව මත පදනම් වේ. වේලාවන් ශ්‍රී ලංකා සම්මත වේලාවයි. පවුල් හා ප්‍රදේශ අනුව පවතින අමතර සිරිත් විරිත් වෙනස් විය හැක.</div>
+</section>
+
+<section class="view" id="aurudu">
+ <div class="section-head"><h2>සිංහල හා දෙමළ අලුත් අවුරුදු චාරිත්‍ර</h2><span class="sub">සම්ප්‍රදායන් සහ සූදානම</span></div>
+ <div class="content-card"><h3>🧹 1. අවුරුද්දට පෙර සූදානම් වීම</h3><p>නිවස සහ අවට පරිසරය පිරිසිදු කිරීම, අලුත්වැඩියා කටයුතු කිරීම, අලුත් ඇඳුම් සූදානම් කිරීම, කැවිලි සහ අවුරුදු ආහාර සකස් කිරීම.</p></div>
+ <div class="content-card"><h3>🛁 2. පරණ අවුරුද්ද සඳහා ස්නානය</h3><p>2027 අප්‍රේල් 12 දින ඖෂධීය මිශ්‍රණයක් යොදා ස්නානය කර දේවතා අනුස්මරණය කිරීම.</p></div>
+ <div class="content-card"><h3>🌙 3. නව සඳ බැලීම</h3><p>චන්ද්‍ර වර්ෂය සඳහා අප්‍රේල් 9 දිනත් සූර්ය වර්ෂය සඳහා මැයි 7 දිනත් නව සඳ බැලීමේ දිනයන් ලෙස දක්වා ඇත.</p></div>
+ <div class="content-card"><h3>🕊️ 4. පුණ්‍ය කාලය</h3><p>අප්‍රේල් 14 පෙරවරු 9.05 සිට රාත්‍රී 9.53 දක්වා. සාම්ප්‍රදායිකව ආගමික වතාවත්වලට මුල්තැන දී සාමාන්‍ය වැඩවලින් විවේක ගැනීම.</p></div>
+ <div class="content-card"><h3>🌅 5. අලුත් අවුරුදු උදාව</h3><p>අප්‍රේල් 14 බදාදා සවස 3.29ට අලුත් අවුරුද්ද උදාවේ.</p></div>
+ <div class="content-card"><h3>🔥 6. ලිප ගිනි මෙළවීම හා කිරිබත් පිසීම</h3><p>සවස 6.18ට කොළ පැහැති වස්ත්‍රයෙන් සැරසී උතුරු දිශාව බලා ලිප ගිනි මෙළවා මුං මිශ්‍ර කිරිබත් සහ කැවිලි පිළියෙල කිරීම.</p></div>
+ <div class="content-card"><h3>💰 7. වැඩ ඇල්ලීම හා ගනුදෙනු කිරීම</h3><p>රාත්‍රී 8.18ට කොළ පැහැති වස්ත්‍රයෙන් සැරසී උතුරු දිශාව බලා වැඩ ආරම්භ කිරීම සහ ගනුදෙනු කිරීම.</p></div>
+ <div class="content-card"><h3>🍽️ 8. පළමු ආහාරය අනුභවය</h3><p>වැඩ ඇල්ලීම හා ගනුදෙනු කිරීමේ නැකතට සමගාමීව පවුලේ සාමාජිකයන් එක්ව අලුත් අවුරුද්දේ පළමු ආහාරය අනුභව කිරීම.</p></div>
+ <div class="content-card"><h3>🌿 9. හිසතෙල් ගෑම</h3><p>අප්‍රේල් 17 පෙරවරු 7.04ට නිල් පැහැති වස්ත්‍රයෙන් සැරසී උතුරු දිශාව බලා නුග පත්‍ර සහ කරඳ පත්‍ර භාවිතයෙන් හිසතෙල් ගෑම.</p></div>
+ <div class="content-card"><h3>🚶 10. රැකීරක්ෂා සඳහා පිටත්ව යෑම</h3><p>අප්‍රේල් 21 පෙරවරු 6.15ට කොළ පැහැති වස්ත්‍රයෙන් සැරසී මුං මිශ්‍ර කිරිබත් අනුභව කර දකුණු දිශාව බලා පිටත්ව යෑම.</p></div>
+ <div class="content-card"><h3>🌱 11. පැළ සිටුවීම</h3><p>අප්‍රේල් 22 පෙරවරු 11.38ට කහ හෝ රන්වන් පැහැති වස්ත්‍රයෙන් සැරසී උතුරු දිශාව බලා පැළයක් සිටුවීම.</p></div>
+ <div class="content-card"><h3>🎉 12. ජන ක්‍රීඩා හා සමාජීය සිරිත්</h3><p>ඔන්චිලි වාරම්, රබන් ගැසීම, කණාමුට්ටි බිඳීම, පොල් ගෑම, කොට්ට පොර, ලිස්සන ගහ නැගීම, අලියාට ඇස තැබීම, ගම හවුලේ අවුරුදු උත්සව පැවැත්වීම වැනි ජන ක්‍රීඩා ප්‍රදේශ අනුව සංවිධානය වේ.</p></div>
+ <div class="content-card"><h3>🍬 13. අවුරුදු ආහාර හා කැවිලි</h3><p>කිරිබත්, කැවුම්, කොකිස්, අස්මි, මුං කැවුම්, අලුවා, අග්ගලා සහ වෙනත් ප්‍රාදේශීය කැවිලි. පවුලේ අය සහ අසල්වැසියන් සමඟ ආහාර බෙදාගැනීම අවුරුදු සම්ප්‍රදායේ වැදගත් අංගයකි.</p></div>
+ <div class="notice">මෙය ශ්‍රී ලංකාවේ බහුලව දක්නට ලැබෙන අවුරුදු චාරිත්‍ර එකතුවකි. සෑම පවුලකම හෝ ප්‍රදේශයකම එකම අනුපිළිවෙළින් සිදු නොවිය හැකි අතර, නිල නැකත් වේලාවන් වෙනම “නැකත්” පිටුවේ දක්වා ඇත.</div>
+</section>
+
+<section class="view" id="govilitha">
+ <div class="section-head"><h2>2027 ගොවි ලිත</h2><span class="sub">කෘෂිකාර්මික වගා කන්න</span></div>
+ <div class="content-card"><h3>🌾 ශ්‍රී ලංකාවේ ප්‍රධාන වගා කන්න</h3><p><b>මහ කන්නය:</b> සාමාන්‍යයෙන් සැප්තැම්බර් සිට මාර්තු දක්වා. ඊසානදිග මෝසම් වැසි සමඟ සම්බන්ධ වේ.</p><p><b>යල කන්නය:</b> සාමාන්‍යයෙන් මැයි සිට අගෝස්තු අවසානය දක්වා. නිරිතදිග මෝසම් වැසි සහ වාරි ජලය මත රඳා පවතී.</p></div>
+ <div class="content-card"><h3>🗓️ 2027 වගා සැලසුම් දසුන</h3><p><b>ජනවාරි – මාර්තු:</b> මහ කන්නයේ අස්වනු නෙළීම, අස්වනු පසු කළමනාකරණය සහ ඊළඟ කන්නයට ඉඩම් සූදානම් කිරීම.</p><p><b>අප්‍රේල් – මැයි:</b> යල කන්නයට පෙර බිම් සකස් කිරීම, ජල මූලාශ්‍ර සහ වාරි පද්ධති පරීක්ෂා කිරීම, ප්‍රදේශයට ගැළපෙන බීජ තෝරා ගැනීම.</p><p><b>ජූනි – අගෝස්තු:</b> යල කන්නයේ වගා නඩත්තුව, ජල කළමනාකරණය, වල් පැළෑටි හා පළිබෝධ පාලනය සහ අස්වනු නෙළීමේ සැලසුම්.</p><p><b>සැප්තැම්බර් – නොවැම්බර්:</b> මහ කන්නයට බිම් සකස් කිරීම, බීජ/පොහොර සැලසුම් කිරීම සහ ප්‍රදේශයේ වර්ෂා තත්ත්වයට ගැළපෙන වගා ආරම්භය.</p><p><b>දෙසැම්බර්:</b> මහ කන්නයේ වගා නඩත්තුව, ජලය සහ පෝෂක කළමනාකරණය.</p></div>
+ <div class="content-card"><h3>🌱 කෘෂිකර්ම දෙපාර්තමේන්තුවේ බෝග වගා කාල සටහන්</h3><p>වී, ලොකු ලූනු, රතු ලූනු, කව්පි, මිරිස්, කුරහන්, මුං, රටකජු, බඩඉරිඟු, උඳු, සෝයා බෝංචි, තල සහ අර්තාපල් සඳහා කලාප අනුව වගා කාලසටහන් පවතී.</p><p><p><b>කෘෂිකර්ම උපදේශන සේවය:</b> 1920</p><a href="https://doa.gov.lk/naicc-publications-crop-calender-si/" target="_blank" rel="noopener">කෘෂිකර්ම දෙපාර්තමේන්තුවේ නිල බෝග වගා කාලසටහන් බලන්න ↗</a></p></div>
+ <div class="content-card"><h3>🚜 ගොවියාගේ මාසික මතක් කිරීම්</h3><p>• වගා කිරීමට පෙර පස හා ජලය පරීක්ෂා කරන්න.</p><p>• ඔබේ කෘෂිකර්ම උපදේශකගේ නිර්දේශ අනුව බීජ ප්‍රභේද සහ පොහොර තෝරන්න.</p><p>• වර්ෂා අනාවැකි සහ වාරි ජල නිකුත් කිරීම් නිරන්තරයෙන් පරීක්ෂා කරන්න.</p><p>• පළිබෝධ හා රෝග ලක්ෂණ මුල් අවස්ථාවේදීම හඳුනාගෙන උපදෙස් ලබාගන්න.</p></div>
+
+ <div class="content-card"><h3>📊 2027 වී වගා ඉලක්ක – කුරුණෑගල දිස්ත්‍රික්කය</h3>
+  <p>කෘෂිකර්ම අමාත්‍යාංශයේ 2027 බෝග නිෂ්පාදන වැඩසටහනේ ඉලක්ක අනුව:</p>
+  <div class="event-list">
+   <div class="event-item"><div class="event-date">මහ<br>2026/27</div><div><b>හෙක්ටයාර 84,860</b><small>වපුරන ඉලක්කය · නිෂ්පාදන ඉලක්කය මෙට්‍රික් ටොන් 336,802</small></div></div>
+   <div class="event-item"><div class="event-date">යල<br>2027</div><div><b>හෙක්ටයාර 79,089</b><small>වපුරන ඉලක්කය · නිෂ්පාදන ඉලක්කය මෙට්‍රික් ටොන් 305,968</small></div></div>
+   <div class="event-item"><div class="event-date">2027<br>මුළු</div><div><b>හෙක්ටයාර 163,948</b><small>වාර්ෂික වපුරන ඉලක්කය · නිෂ්පාදන ඉලක්කය මෙට්‍රික් ටොන් 642,769</small></div></div>
+  </div>
+  <p class="muted">මේවා රජයේ සැලසුම් ඉලක්ක මිස සැබෑ වගා/අස්වනු ප්‍රතිඵල නොවේ.</p>
+ </div>
+ <div class="content-card"><h3>🚜 2026/27 මහ කන්නය – කලාප අනුව යෝජිත ආරම්භක දින</h3>
+  <div class="event-list">
+   <div class="event-item"><div class="event-date">ඔක්.<br>01</div><div><b>වලව කලාපය</b><small>වගා කටයුතු ආරම්භ කිරීමට යෝජිත දිනය</small></div></div>
+   <div class="event-item"><div class="event-date">ඔක්.<br>15</div><div><b>ඇල්ල කලාපය</b><small>වගා කටයුතු ආරම්භ කිරීමට යෝජිත දිනය</small></div></div>
+   <div class="event-item"><div class="event-date">නොවැ.<br>01</div><div><b>කවුඩුල්ල කලාපය</b><small>වගා කටයුතු ආරම්භ කිරීමට යෝජිත දිනය</small></div></div>
+   <div class="event-item"><div class="event-date">නොවැ.<br>10</div><div><b>ඇළහැර කලාපය</b><small>වගා කටයුතු ආරම්භ කිරීමට යෝජිත දිනය</small></div></div>
+  </div>
+  <p class="muted">මෙම දිනයන් 2026/27 මහ කන්නය සඳහා අමාත්‍යාංශ සාකච්ඡාවකදී ඉදිරිපත් කළ කලාපීය කාලසටහනකි. ඔබේ ගොවිජන සේවා මධ්‍යස්ථානයේ සහ වාරිමාර්ග නිලධාරීන්ගේ නවතම උපදෙස් තහවුරු කරගන්න.</p>
+ </div>
+ <div class="content-card"><h3>🌽 2027 අනෙකුත් ක්ෂේත්‍ර බෝග – ජාතික නිෂ්පාදන ඉලක්ක</h3>
+  <p>කෘෂිකර්ම අමාත්‍යාංශයේ 2026/27 මහ සහ 2027 යල බෝග නිෂ්පාදන වැඩසටහනේ වාර්ෂික ඉලක්ක:</p>
+  <div style="overflow-x:auto"><table><thead><tr><th>බෝගය</th><th>වගා ඉලක්කය (හෙක්.)</th><th>නිෂ්පාදන ඉලක්කය (මෙ.ටො.)</th></tr></thead><tbody>
+   <tr><td>මිරිස්</td><td>15,300</td><td>159,300</td></tr>
+   <tr><td>ලොකු ලූනු</td><td>3,455</td><td>74,668</td></tr>
+   <tr><td>රතු ලූනු</td><td>5,950</td><td>75,694</td></tr>
+   <tr><td>මුං ඇට</td><td>33,500</td><td>36,011</td></tr>
+   <tr><td>කව්පි</td><td>15,250</td><td>15,755</td></tr>
+   <tr><td>රටකජු</td><td>21,550</td><td>38,890</td></tr>
+   <tr><td>උඳු</td><td>16,700</td><td>16,277</td></tr>
+   <tr><td>සෝයා බෝංචි</td><td>4,200</td><td>8,400</td></tr>
+   <tr><td>බඩඉරිඟු</td><td>120,960</td><td>544,325</td></tr>
+   <tr><td>තල</td><td>19,589</td><td>15,284</td></tr>
+   <tr><td>කුරහන්</td><td>4,790</td><td>5,389</td></tr>
+   <tr><td>අර්තාපල්</td><td>4,664</td><td>84,526</td></tr>
+  </tbody></table></div>
+  <p class="muted">ජාතික වගා හා නිෂ්පාදන සැලසුම් ඉලක්ක පමණි. එක් එක් දිස්ත්‍රික්කයට හෝ ගොවි බිමකට සෘජුව අදාළ නිර්දේශ ලෙස භාවිත නොකරන්න.</p>
+  <p><a href="https://www.agrimin.gov.lk/wp-content/uploads/2026/10/Crop-production-programme-2027-finale.pdf" target="_blank" rel="noopener">2027 නිල බෝග නිෂ්පාදන වැඩසටහන (PDF) බලන්න ↗</a></p>
+ </div>
+ <div class="notice">මෙහි ඇතුළත් ජාතික/දිස්ත්‍රික් නිෂ්පාදන අගයන් 2027 බෝග නිෂ්පාදන වැඩසටහනේ සැලසුම් ඉලක්ක වේ. කන්න ආරම්භක දිනයන් යෝජිත කාලසටහනක් ලෙස දක්වා ඇත; ඔබේ ප්‍රදේශයට අදාළ අවසන් උපදෙස් ගොවිජන සේවා මධ්‍යස්ථානයෙන් තහවුරු කරගන්න. නිශ්චිත වගා දිනයන්, බීජ වර්ග සහ පොහොර නිර්දේශ දිස්ත්‍රික්කය, කලාපය, ජල සැපයුම සහ කෘෂිකර්ම දෙපාර්තමේන්තුවේ නවතම උපදෙස් අනුව තීරණය කළ යුතුය.</div>
+</section>
+<section class="view" id="zodiac">
+ <div class="section-head"><h2>ලග්න 12ක පලාපල</h2><span class="sub">2027 වාර්ෂික දසුන</span></div>
+ <input class="search" id="zSearch" placeholder="ලග්නයක් සොයන්න..." oninput="filterZodiac()">
+ <div class="zodiac-grid" id="zodiacGrid"></div>
+ <div id="zodiacDetail"></div>
+ <div class="notice">පලාපල සාම්ප්‍රදායික ජ්‍යොතිෂ මත පදනම් වූ සාමාන්‍ය විස්තර ලෙස පමණක් සැකසිය යුතුය. පුද්ගලික කේන්දර පලාපල නොවේ.</div>
+</section>
+
+<section class="view" id="special">
+ <div class="section-head"><h2>2027 පෝය සහ නිල නිවාඩු</h2></div>
+ <div class="formrow"><select id="eventFilter" onchange="renderEvents()"><option value="all">සියලුම මාස</option><option value="0">ජනවාරි</option><option value="1">පෙබරවාරි</option><option value="2">මාර්තු</option><option value="3">අප්‍රේල්</option><option value="4">මැයි</option><option value="5">ජූනි</option><option value="6">ජූලි</option><option value="7">අගෝස්තු</option><option value="8">සැප්තැම්බර්</option><option value="9">ඔක්තෝබර්</option><option value="10">නොවැම්බර්</option><option value="11">දෙසැම්බර්</option></select><select id="eventType" onchange="renderEvents()"><option value="all">සියලුම වර්ග</option><option value="poya">පෝය දින</option><option value="public">රජයේ/බැංකු නිවාඩු</option></select></div>
+ <div class="content-card"><h3>📌 2027 නිල දින ලැයිස්තුව</h3><div class="event-list" id="eventList"></div></div>
+ <div class="notice">නිවාඩු දින 2027 සඳහා ගැසට් අංක 2493/05 සහ ශ්‍රී ලංකා මහ බැංකුවේ නිල ලැයිස්තුව අනුව සකසා ඇත. ගැසට් පත්‍රයේ “Subject to Variation” යන කොන්දේසිය අදාළ වේ.</div>
+</section>
+
+<section class="view" id="about">
+ <div class="section-head"><h2>යෙදුම පිළිබඳව</h2></div>
+ <div class="content-card"><h3>2027 Digital Litha</h3><p>ශ්‍රී ලංකාව සඳහා සිංහල භාෂාවෙන් නිර්මාණය කරන ඩිජිටල් ලිතකි.</p><p>Responsive WebView · Mobile friendly · Offline-ready structure</p><p>අන්තර්ගතය නිල/විශ්වාසදායක මූලාශ්‍ර මත තහවුරු කර යාවත්කාලීන කළ යුතුය.</p></div>
+</section>
+</main>
+<footer>2027 DIGITAL LITHA · සිංහල ඩිජිටල් ලිත · අවුරුදු නැකත් · ගොවි ලිත</footer>
+</div>
+<nav><div class="navinner">
+ <button class="navbtn active" data-view="home" onclick="showView('home')"><span>⌂</span>මුල් පිටුව</button>
+ <button class="navbtn" data-view="calendar" onclick="showView('calendar')"><span>▦</span>දින දර්ශනය</button>
+ <button class="navbtn" data-view="nakath" onclick="showView('nakath')"><span>✧</span>නැකත්</button>
+ <button class="navbtn" data-view="aurudu" onclick="showView('aurudu')"><span>🌸</span>අවුරුදු</button>
+ <button class="navbtn" data-view="govilitha" onclick="showView('govilitha')"><span>🌾</span>ගොවි ලිත</button>
+ <button class="navbtn" data-view="zodiac" onclick="showView('zodiac')"><span>☷</span>පලාපල</button>
+ <button class="navbtn" data-view="special" onclick="showView('special')"><span>☾</span>විශේෂ</button>
+</div></nav>
+<script>
+const months=['ජනවාරි','පෙබරවාරි','මාර්තු','අප්‍රේල්','මැයි','ජූනි','ජූලි','අගෝස්තු','සැප්තැම්බර්','ඔක්තෝබර්','නොවැම්බර්','දෙසැම්බර්'];
+const days=['ඉරිදා','සඳුදා','අඟහරුවාදා','බදාදා','බ්‍රහස්පතින්දා','සිකුරාදා','සෙනසුරාදා'];
+const shortDays=['ඉ','ස','අ','බ','බ්‍ර','සි','සෙ'];
+let month=0, selected=null;
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.view===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='calendar')renderCalendar();}
+function changeMonth(n){month=(month+n+12)%12;renderCalendar();}
+function renderCalendar(){
+ document.getElementById('monthTitle').textContent=months[month]+' 2027';
+ document.getElementById('monthButtons').innerHTML=months.map((m,i)=>`<button class="${i===month?'active':''}" onclick="month=${i};renderCalendar()">${m.slice(0,3)}</button>`).join('');
+ const first=new Date(2027,month,1).getDay(), total=new Date(2027,month+1,0).getDate();
+ let out=shortDays.map(d=>`<div class="dow">${d}</div>`).join('');
+ for(let i=0;i<first;i++)out+='<div class="day muted"></div>';
+ for(let d=1;d<=total;d++){const date=new Date(2027,month,d);const isToday=(new Date().getFullYear()===2027&&new Date().getMonth()===month&&new Date().getDate()===d);const isSel=selected&&selected.getMonth()===month&&selected.getDate()===d;const ev=eventFor(month,d);out+=`<button class="day ${isToday?'today':''} ${isSel?'selected':''} ${ev.some(x=>x[3]==='poya')?'has-poya':ev.length?'has-event':''}" onclick="selectDay(${d})">${d}${ev.length?'<i class="dot"></i>':''}</button>`}
+ document.getElementById('calendarGrid').innerHTML=out;
+ if(!selected||selected.getMonth()!==month)selectDay(1,false);else selectDay(selected.getDate(),false);
+}
+function selectDay(d,rerender=true){selected=new Date(2027,month,d);if(rerender){renderCalendar();return}const el=document.getElementById('dayInfo');const ev=eventFor(month,d);el.innerHTML=`<b>${d} ${months[month]} 2027 · ${days[selected.getDay()]}</b>${ev.length?ev.map(x=>`<div style="margin-top:5px">✦ ${x[2]}</div>`).join(''):'<span>විශේෂ නිවාඩුවක් ලැයිස්තුගත කර නැත.</span>'}<br><span style="color:#7c6840">නිල නිවාඩු ලැයිස්තුවට අනුව. වෙනස්කම් සඳහා ගැසට් නිවේදන පරීක්ෂා කරන්න.</span>`;}
+const signs=[['මේෂ','♈','Aries'],['වෘෂභ','♉','Taurus'],['මිථුන','♊','Gemini'],['කටක','♋','Cancer'],['සිංහ','♌','Leo'],['කන්‍යා','♍','Virgo'],['තුලා','♎','Libra'],['වෘශ්චික','♏','Scorpio'],['ධනු','♐','Sagittarius'],['මකර','♑','Capricorn'],['කුම්භ','♒','Aquarius'],['මීන','♓','Pisces']];
+function buildZodiac(){document.getElementById('zodiacGrid').innerHTML=signs.map((s,i)=>`<button class="zodiac" onclick="openSign(${i})"><span class="sym">${s[1]}</span><b>${s[0]}</b><small>${s[2]}</small></button>`).join('');}
+function filterZodiac(){const q=document.getElementById('zSearch').value.trim();document.querySelectorAll('.zodiac').forEach((el,i)=>el.style.display=signs[i][0].includes(q)||signs[i][2].toLowerCase().includes(q.toLowerCase())?'':'none');}
+function openSign(i){const s=signs[i];document.getElementById('zodiacDetail').innerHTML=`<div class="content-card"><h3>${s[1]} ${s[0]} ලග්නය · 2027</h3><p>මෙම ලග්නයට අදාළ 2027 වාර්ෂික පලාපල තහවුරු කළ ජ්‍යොතිෂ විග්‍රහයක් අනුව මෙහි ඇතුළත් කළ යුතුය.</p><p><b>රැකියාව සහ ව්‍යාපාර:</b> තහවුරු කළ පලාපල දත්ත ඇතුළත් කිරීමට නියමිතයි.</p><p><b>මුදල් සහ අධ්‍යාපනය:</b> තහවුරු කළ පලාපල දත්ත ඇතුළත් කිරීමට නියමිතයි.</p><p><b>විවාහ සහ පවුල් ජීවිතය:</b> තහවුරු කළ පලාපල දත්ත ඇතුළත් කිරීමට නියමිතයි.</p><p><b>සෞඛ්‍ය:</b> මෙය වෛද්‍ය උපදෙස් වෙනුවට භාවිත නොකරන්න.</p></div>`;document.getElementById('zodiacDetail').scrollIntoView({behavior:'smooth',block:'nearest'});}
+const events=[
+[0,15,'තෛපොංගල් දිනය','public'],[0,22,'දුරුතු පුර පසළොස්වක පෝය','poya'],
+[1,4,'නිදහස් දිනය','public'],[1,20,'නවම් පුර පසළොස්වක පෝය','poya'],
+[2,6,'මහා ශිව රාත්‍රි දිනය','public'],[2,10,'ඊදුල් ෆිතර් (රාමසාන්) දිනය','public'],[2,22,'මැදින් පුර පසළොස්වක පෝය','poya'],[2,26,'මහ සිකුරාදා','public'],
+[3,13,'සිංහල හා දෙමළ අලුත් අවුරුදු දිනට පෙර දිනය','public'],[3,14,'සිංහල හා දෙමළ අලුත් අවුරුදු දිනය','public'],[3,20,'බක් පුර පසළොස්වක පෝය','poya'],
+[4,1,'මැයි දිනය','public'],[4,17,'ඊදුල් අල්හා (හජ්ජි) දිනය','public'],[4,19,'වෙසක් පුර පසළොස්වක පෝය','poya'],[4,20,'වෙසක් පුර පසළොස්වක පෝය දිනට පසු දිනය','public'],
+[5,18,'පොසොන් පුර පසළොස්වක පෝය','poya'],[6,18,'ඇසළ පුර පසළොස්වක පෝය','poya'],
+[7,15,'මිලාද්-උන්-නබි දිනය','public'],[7,16,'නිකිණි පුර පසළොස්වක පෝය','poya'],
+[8,15,'බිනර පුර පසළොස්වක පෝය','poya'],[9,15,'වප් පුර පසළොස්වක පෝය','poya'],[9,28,'දීපාවලි උත්සව දිනය','public'],
+[10,13,'ඉල් පුර පසළොස්වක පෝය','poya'],[11,13,'උඳුවප් පුර පසළොස්වක පෝය','poya'],[11,25,'නත්තල් දිනය','public']
+];
+function renderEvents(){
+ const mf=document.getElementById('eventFilter')?.value??'all', tf=document.getElementById('eventType')?.value??'all';
+ const filtered=events.filter(e=>(mf==='all'||+mf===e[0])&&(tf==='all'||tf===e[3]));
+ document.getElementById('eventList').innerHTML=filtered.map(e=>`<div class="event-item"><div class="event-date">${e[1]}<br>${months[e[0]].slice(0,3)}</div><div><b>${e[2]}</b><small>${e[3]==='poya'?'පුර පසළොස්වක පෝය දිනය':'රජයේ/බැංකු නිවාඩු දිනය'}</small></div></div>`).join('')||'<p>මෙම තේරීමට අදාළ දින නැත.</p>';
+}
+function eventFor(m,d){return events.filter(e=>e[0]===m&&e[1]===d);}
+const now=new Date();const siDigits=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]);
+document.getElementById('todayDate').textContent=now.toLocaleDateString('si-LK',{year:'numeric',month:'long',day:'numeric'});
+document.getElementById('todayMeta').textContent=days[now.getDay()]+' · 2027 ලිත';
+buildZodiac();renderCalendar();renderEvents();
+</script>
+</body></html>
